@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace QuanLySuKien
+namespace QuanLyDatVeSuKien
 {
     public class SuKien
     {

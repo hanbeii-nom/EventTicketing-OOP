@@ -1,6 +1,6 @@
 using System;
 
-namespace QuanLySuKien
+namespace QuanLyDatVeSuKien
 {
     public class KhuVucVe
     {
