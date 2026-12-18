@@ -45,7 +45,4 @@ namespace QuanLyDatVeSuKien
         }
     }
 }
-            Console.WriteLine($"Ma KV: {sMaKhuVuc} | Ten KV: {sTenKhuVuc} | Gia goc: {dGiaGoc:N0} | Con lai: {iSoVeConLai}/{iSucChua}");
-        }
-    }
-}
+            
