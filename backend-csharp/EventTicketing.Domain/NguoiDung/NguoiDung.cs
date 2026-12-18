@@ -4,10 +4,30 @@ namespace QuanLyDatVeSuKien
 {
     public abstract class NguoiDung
     {
-        public string sMaNguoiDung { get; set; } = "";
-        public string sHoTen { get; set; } = "";
-        public string sEmail { get; set; } = "";
-        private string sMatKhau { get; set; } = "";
+        protected string sMaNguoiDung = "";
+        protected string sHoTen = "";
+        protected string sEmail = "";
+        private string sMatKhau = "";
+        public string MaNguoiDung
+        {
+            get { return this.sMaNguoiDung; }
+            set { this.sMaNguoiDung = value; }
+        }
+        public string HoTen
+        {
+            get { return this.sHoTen; }
+            set { this.sHoTen = value; }
+        }
+        public string Email
+        {
+            get { return this.sEmail; }
+            set { this.sEmail = value; }
+        }
+        public string MatKhau
+        {
+            private get { return this.sMatKhau; }
+            set { this.sMatKhau = value; }
+        }
         public NguoiDung()
         {
         }
@@ -31,7 +51,7 @@ namespace QuanLyDatVeSuKien
         }
         public virtual void Xuat()
         {
-            Console.Write("ID: " + this.sMaNguoiDung + "| Họ tên: " + this.sHoTen + " | Email: " + this.sEmail);
+            Console.Write("ID: " + this.sMaNguoiDung + " | Họ tên: " + this.sHoTen + " | Email: " + this.sEmail);
         }
         public bool DangNhap(string sEmail, string sMatKhau)
         {
