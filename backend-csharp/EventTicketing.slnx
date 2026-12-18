@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="EventTicketing.ConsoleTest/EventTicketing.ConsoleTest.csproj" />
   <Project Path="EventTicketing.Domain/EventTicketing.Domain.csproj" />
   <Project Path="EventTicketing.Web/EventTicketing.Web.csproj" />
 </Solution>
