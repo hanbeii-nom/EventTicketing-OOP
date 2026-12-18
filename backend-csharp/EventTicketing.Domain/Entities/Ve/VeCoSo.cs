@@ -1,7 +1,7 @@
 using System;
-using EventTicketing.Domain.Enums;
+using QuanLyDatVeSuKien;
 
-namespace EventTicketing.Domain.Entities.Ve
+namespace QuanLyDatVeSuKien
 {
     public abstract class VeCoSo
     {

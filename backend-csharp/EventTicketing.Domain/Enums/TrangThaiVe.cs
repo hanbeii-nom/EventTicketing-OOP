@@ -1,4 +1,4 @@
-namespace EventTicketing.Domain.Enums
+namespace QuanLyDatVeSuKien
 {
     public enum TrangThaiVe
     {
