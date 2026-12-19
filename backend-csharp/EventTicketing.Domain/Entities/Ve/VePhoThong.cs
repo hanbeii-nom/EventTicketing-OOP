@@ -1,8 +1,9 @@
+using System;
 using QuanLyDatVeSuKien;
 
 namespace QuanLyDatVeSuKien
 {
-   public class VePhoThong : VeCoSo
+    public class VePhoThong : VeCoSo
     {
         public VePhoThong() : base() { }
 
@@ -16,8 +17,10 @@ namespace QuanLyDatVeSuKien
 
         public override double TinhTienHoan()
         {
-            // Chỉ hoàn tiền khi vé đang ở trạng thái Đã thanh toán
-            return eTrangThai == TrangThaiVe.DaThanhToan ? TinhGiaBan() * 0.7 : 0;
+            if (eTrangThai == TrangThaiVe.DaThanhToan)
+                return TinhGiaBan() * 0.7;
+
+            return 0;
         }
 
         public override bool DuocChuyenNhuong()

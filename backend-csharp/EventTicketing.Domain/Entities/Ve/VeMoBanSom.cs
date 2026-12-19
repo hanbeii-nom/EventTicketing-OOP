@@ -5,7 +5,19 @@ namespace QuanLyDatVeSuKien
 {
     public class VeMoBanSom : VeCoSo
     {
-        public double dTyLeGiam { get; private set; }
+        private double _dTyLeGiam;
+
+        public double dTyLeGiam
+        {
+            get
+            {
+                return _dTyLeGiam;
+            }
+            private set
+            {
+                _dTyLeGiam = value;
+            }
+        }
 
         public VeMoBanSom() : base()
         {
@@ -28,7 +40,7 @@ namespace QuanLyDatVeSuKien
 
         public override double TinhTienHoan()
         {
-            
+
             return 0;
         }
 
@@ -52,8 +64,15 @@ namespace QuanLyDatVeSuKien
         {
             base.Nhap();
             Console.Write("Nhập tỷ lệ giảm (vd 0.2 = 20%): ");
-            double dNhap = double.Parse(Console.ReadLine() ?? "0.2");
-            dTyLeGiam = (dNhap >= 0 && dNhap < 1) ? dNhap : 0.2;
+            string sInput = Console.ReadLine();
+            if (sInput == null)
+                sInput = "0.2";
+
+            double dNhap = double.Parse(sInput);
+            if (dNhap >= 0 && dNhap < 1)
+                dTyLeGiam = dNhap;
+            else
+                dTyLeGiam = 0.2;
         }
     }
 }

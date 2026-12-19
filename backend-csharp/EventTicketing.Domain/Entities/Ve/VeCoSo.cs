@@ -5,17 +5,74 @@ namespace QuanLyDatVeSuKien
 {
     public abstract class VeCoSo
     {
-        public string sMaVe { get; protected set; } = "";
-        public string sMaKhuVuc { get; protected set; } = "";
-        public string sMaChuVe { get; set; } = "";
-        public double dGiaGoc { get; protected set; }
-        public TrangThaiVe eTrangThai { get; set; }
-
-     
+        private string _sMaVe = "";
+        private string _sMaKhuVuc = "";
+        private string _sMaChuVe = "";
+        private double _dGiaGoc;
+        private TrangThaiVe _eTrangThai;
         private string sKhoaBiMat;
 
-        protected VeCoSo()
+        public string sMaVe
+        {
+            get
+            {
+                return _sMaVe;
+            }
+            protected set
+            {
+                _sMaVe = value;
+            }
+        }
 
+        public string sMaKhuVuc
+        {
+            get
+            {
+                return _sMaKhuVuc;
+            }
+            protected set
+            {
+                _sMaKhuVuc = value;
+            }
+        }
+
+        public string sMaChuVe
+        {
+            get
+            {
+                return _sMaChuVe;
+            }
+            set
+            {
+                _sMaChuVe = value;
+            }
+        }
+
+        public double dGiaGoc
+        {
+            get
+            {
+                return _dGiaGoc;
+            }
+            protected set
+            {
+                _dGiaGoc = value;
+            }
+        }
+
+        public TrangThaiVe eTrangThai
+        {
+            get
+            {
+                return _eTrangThai;
+            }
+            set
+            {
+                _eTrangThai = value;
+            }
+        }
+
+        protected VeCoSo()
         {
             eTrangThai = TrangThaiVe.DangGiuCho;
             sKhoaBiMat = Guid.NewGuid().ToString("N");
@@ -40,12 +97,10 @@ namespace QuanLyDatVeSuKien
 
         ~VeCoSo() { }
 
-    
         public abstract double TinhGiaBan();
         public abstract double TinhTienHoan();
         public abstract bool DuocChuyenNhuong();
 
-       
         public virtual string LayTenLoaiVe()
         {
             return "Vé cơ sở";
@@ -55,8 +110,6 @@ namespace QuanLyDatVeSuKien
         {
             return "Quyền lợi cơ bản theo khu vực đã chọn.";
         }
-
-
 
         public void DoiKhoaBiMat()
         {
@@ -68,7 +121,6 @@ namespace QuanLyDatVeSuKien
             return sKhoaBiMat;
         }
 
-        
         public bool ChuyenNhuongCho(string sMaChuMoi)
         {
             if (!DuocChuyenNhuong())
@@ -78,31 +130,56 @@ namespace QuanLyDatVeSuKien
                 return false;
 
             sMaChuVe = sMaChuMoi;
-            DoiKhoaBiMat(); 
+            DoiKhoaBiMat();
             return true;
         }
 
         public virtual void Nhap()
         {
             Console.Write("Nhập mã vé: ");
-            sMaVe = Console.ReadLine() ?? "";
+            string sInputMaVe = Console.ReadLine();
+            if (sInputMaVe == null)
+                sInputMaVe = "";
+            sMaVe = sInputMaVe;
+
             Console.Write("Nhập mã khu vực: ");
-            sMaKhuVuc = Console.ReadLine() ?? "";
+            string sInputMaKhuVuc = Console.ReadLine();
+            if (sInputMaKhuVuc == null)
+                sInputMaKhuVuc = "";
+            sMaKhuVuc = sInputMaKhuVuc;
+
             Console.Write("Nhập mã chủ vé: ");
-            sMaChuVe = Console.ReadLine() ?? "";
+            string sInputMaChuVe = Console.ReadLine();
+            if (sInputMaChuVe == null)
+                sInputMaChuVe = "";
+            sMaChuVe = sInputMaChuVe;
+
             Console.Write("Nhập giá gốc: ");
-            double dNhap = double.Parse(Console.ReadLine() ?? "0");
-            dGiaGoc = dNhap >= 0 ? dNhap : 0;
+            string sInputGia = Console.ReadLine();
+            if (sInputGia == null)
+                sInputGia = "0";
+            double dNhap = double.Parse(sInputGia);
+            if (dNhap >= 0)
+                dGiaGoc = dNhap;
+            else
+                dGiaGoc = 0;
+
             eTrangThai = TrangThaiVe.DangGiuCho;
         }
 
         public virtual void Xuat()
         {
+            string sChuyenNhuongText;
+            if (DuocChuyenNhuong())
+                sChuyenNhuongText = "Có";
+            else
+                sChuyenNhuongText = "Không";
+
             Console.WriteLine($"[{LayTenLoaiVe()}] Mã vé: {sMaVe} | KV: {sMaKhuVuc} | Chủ vé: {sMaChuVe}");
             Console.WriteLine($"   - Giá gốc: {dGiaGoc:N0} đ | Giá bán thực tế: {TinhGiaBan():N0} đ");
             Console.WriteLine($"   - Trạng thái: {eTrangThai} | Tiền hoàn dự kiến: {TinhTienHoan():N0} đ");
-            Console.WriteLine($"   - Được chuyển nhượng: {(DuocChuyenNhuong() ? "Có" : "Không")}");
+            Console.WriteLine($"   - Được chuyển nhượng: {sChuyenNhuongText}");
             Console.WriteLine($"   - Quyền lợi: {LayMoTaQuyenLoi()}");
-            }
+        }
     }
 }

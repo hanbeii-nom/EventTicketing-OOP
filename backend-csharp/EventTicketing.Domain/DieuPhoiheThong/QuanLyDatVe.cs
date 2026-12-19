@@ -6,15 +6,16 @@ namespace QuanLyDatVeSuKien
     public class QuanLyDatVe
     {
         public Queue<string> qHangDoi { get; private set; } = new Queue<string>();
-        public List<Ve> lDanhSachVe { get; private set; } = new List<Ve>();
+        public List<VeCoSo> lDanhSachVe { get; private set; } = new List<VeCoSo>();
+
         public QuanLyDatVe()
         {
-
         }
+
         ~QuanLyDatVe()
         {
-
         }
+
         public void VaoHangDoi(string sMaNguoiDung)
         {
             if (!qHangDoi.Contains(sMaNguoiDung))
@@ -22,37 +23,50 @@ namespace QuanLyDatVeSuKien
                 qHangDoi.Enqueue(sMaNguoiDung);
             }
         }
-        public Ve? DatVe(string sMaNguoiDung, SuKien sk, string sMaKhuVuc, int iSoLuong)
+
+        // Thêm tham số loaiVe ("MoBanSom", "PhoThong", "VIP") để khởi tạo đúng lớp con (Đa hình)
+        public VeCoSo? DatVe(string sMaNguoiDung, SuKien sk, string sMaKhuVuc, int iSoLuong, string loaiVe = "PhoThong")
         {
             if (qHangDoi.Count == 0 || qHangDoi.Peek() != sMaNguoiDung)
             {
                 return null;
             }
+
             KhuVucVe? kv = sk.TimKhuVuc(sMaKhuVuc);
             if (kv == null || !kv.GiuVe(iSoLuong))
             {
                 return null;
             }
+
             qHangDoi.Dequeue();
             string sMaVe = "VE" + (lDanhSachVe.Count + 1);
-            Ve veMoi = new Ve(sMaVe, sMaNguoiDung, sk, kv, iSoLuong, DateTime.Now.AddSeconds(300));
+
+            VeCoSo veMoi = loaiVe switch
+            {
+                "MoBanSom" => new VeMoBanSom(sMaVe, kv.sMaKhuVuc, sMaNguoiDung, kv.dGiaGoc, 0.2),
+                "VIP" => new VeVIP(sMaVe, kv.sMaKhuVuc, sMaNguoiDung, kv.dGiaGoc, "VIP-LOUNGE-01", 1.5),
+                _ => new VePhoThong(sMaVe, kv.sMaKhuVuc, sMaNguoiDung, kv.dGiaGoc)
+            };
+
             lDanhSachVe.Add(veMoi);
             return veMoi;
         }
+
         public bool ChuyenNhuongVe(string sMaVe, string sMaChuMoi)
         {
-            Ve? ve = TimVe(sMaVe);
-            if (ve == null || ve.sTrangThai != "DaThanhToan")
+            VeCoSo? ve = TimVe(sMaVe);
+            if (ve == null)
             {
                 return false;
             }
-            ve.sMaNguoiSoHuu = sMaChuMoi;
-            ve.iLanChuyenNhuong++;
-            return true;
+
+     
+            return ve.ChuyenNhuongCho(sMaChuMoi);
         }
-        public Ve? TimVe(string sMaVe)
+
+        public VeCoSo? TimVe(string sMaVe)
         {
-            foreach (Ve ve in lDanhSachVe)
+            foreach (VeCoSo ve in lDanhSachVe)
             {
                 if (ve.sMaVe == sMaVe)
                 {

@@ -1,11 +1,36 @@
+using System;
 using QuanLyDatVeSuKien;
 
 namespace QuanLyDatVeSuKien
 {
-   public class VeVIP : VeCoSo
+    public class VeVIP : VeCoSo
     {
-        public string sMaPhongChoVip { get; private set; } = "";
-        public double dHeSoPhuThu { get; private set; }
+        private string _sMaPhongChoVip = "";
+        private double _dHeSoPhuThu;
+
+        public string sMaPhongChoVip
+        {
+            get
+            {
+                return _sMaPhongChoVip;
+            }
+            private set
+            {
+                _sMaPhongChoVip = value;
+            }
+        }
+
+        public double dHeSoPhuThu
+        {
+            get
+            {
+                return _dHeSoPhuThu;
+            }
+            private set
+            {
+                _dHeSoPhuThu = value;
+            }
+        }
 
         public VeVIP() : base()
         {
@@ -31,8 +56,10 @@ namespace QuanLyDatVeSuKien
 
         public override double TinhTienHoan()
         {
-            // Chính sách VIP: Hỗ trợ hoàn 90% giá bán nếu đã thanh toán
-            return eTrangThai == TrangThaiVe.DaThanhToan ? TinhGiaBan() * 0.9 : 0;
+            if (eTrangThai == TrangThaiVe.DaThanhToan)
+                return TinhGiaBan() * 0.9;
+
+            return 0;
         }
 
         public override bool DuocChuyenNhuong()
@@ -53,11 +80,23 @@ namespace QuanLyDatVeSuKien
         public override void Nhap()
         {
             base.Nhap();
+
             Console.Write("Nhập mã phòng chờ VIP: ");
-            sMaPhongChoVip = Console.ReadLine() ?? "";
+            string sInputPhongCho = Console.ReadLine();
+            if (sInputPhongCho == null)
+                sInputPhongCho = "";
+            sMaPhongChoVip = sInputPhongCho;
+
             Console.Write("Nhập hệ số phụ thu (vd 1.5): ");
-            double dNhap = double.Parse(Console.ReadLine() ?? "1.5");
-            dHeSoPhuThu = dNhap >= 1 ? dNhap : 1.5;
+            string sInputHeSo = Console.ReadLine();
+            if (sInputHeSo == null)
+                sInputHeSo = "1.5";
+
+            double dNhap = double.Parse(sInputHeSo);
+            if (dNhap >= 1)
+                dHeSoPhuThu = dNhap;
+            else
+                dHeSoPhuThu = 1.5;
         }
     }
 }

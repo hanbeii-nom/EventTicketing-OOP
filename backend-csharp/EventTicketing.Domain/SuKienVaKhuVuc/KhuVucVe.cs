@@ -10,7 +10,7 @@ namespace QuanLyDatVeSuKien
         public int iSoVeConLai { get; private set; }
         public KhuVucVe()
         {
-            
+
         }
         public KhuVucVe(string sMaKhuVuc, string sTenKhuVuc, double dGiaGoc, int iSucChua)
         {
@@ -45,7 +45,4 @@ namespace QuanLyDatVeSuKien
         }
     }
 }
-            Console.WriteLine($"Ma KV: {sMaKhuVuc} | Ten KV: {sTenKhuVuc} | Gia goc: {dGiaGoc:N0} | Con lai: {iSoVeConLai}/{iSucChua}");
-        }
-    }
-}
+
